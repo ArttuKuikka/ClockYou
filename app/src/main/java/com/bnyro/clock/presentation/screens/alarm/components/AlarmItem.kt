@@ -1,5 +1,4 @@
 package com.bnyro.clock.presentation.screens.alarm.components
-
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -55,7 +54,7 @@ fun AlarmItem(
     var isAlarmEnabled by remember(alarm.id, alarm.enabled) { mutableStateOf(alarm.enabled) }
     val alarmTime = AlarmHelper.getAlarmTime(alarm)
     val canDismiss = alarm.snoozedUntil != null ||
-        (isAlarmEnabled && alarmTime?.minus(currentTime) in 1..AlarmHelper.getPreAlarmDelayMillis())
+        (isAlarmEnabled && alarmTime?.minus(currentTime) in 1 until java.util.concurrent.TimeUnit.HOURS.toMillis(24) && !alarm.isOneTime)
 
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { dismissValue ->
